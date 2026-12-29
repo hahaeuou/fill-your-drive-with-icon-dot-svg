@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cal777xijqofi"]
+
+[ext_resource type="Script" uid="uid://cl54woeklqm7c" path="res://node.gd" id="1_sy5k4"]
+[ext_resource type="PackedScene" uid="uid://c1h2o2gfj2r35" path="res://game.tscn" id="2_j2q8x"]
+
+[node name="TabContainer" type="TabContainer" unique_id=1835270960]
+offset_right = 406.0
+offset_bottom = 58.0
+current_tab = 0
+script = ExtResource("1_sy5k4")
+
+[node name="Timer" type="Timer" parent="." unique_id=296785002]
+
+[node name="StopButton" type="Control" parent="." unique_id=2021253924]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Label" type="Label" parent="StopButton" unique_id=1982765604]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 31.0
+offset_bottom = 14.0
+
+[node name="Button" type="Button" parent="StopButton" unique_id=1363364556]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+disabled = true
+text = "Get 100,000 unities to unlock the \"stop\" button"
+
+[node name="Game" parent="." unique_id=1855115462 instance=ExtResource("2_j2q8x")]
+visible = false
+layout_mode = 2
+
+[connection signal="pressed" from="StopButton/Button" to="." method="_on_button_pressed"]
+[connection signal="button_unlock" from="Game" to="." method="_on_game_button_unlock"]

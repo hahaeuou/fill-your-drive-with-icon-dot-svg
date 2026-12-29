@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c1h2o2gfj2r35"]
+
+[ext_resource type="Script" uid="uid://bjgcj66vpj56x" path="res://game.gd" id="1_80nbo"]
+
+[node name="Game" type="HFlowContainer" unique_id=1562426326]
+offset_right = 1.0
+script = ExtResource("1_80nbo")
+metadata/_tab_index = 1
+
+[node name="Label" type="Label" parent="." unique_id=1481909041]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="." unique_id=440312086]
+layout_mode = 2
+text = "Get 1 unity"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
