@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://c1h2o2gfj2r35"]
+
+[ext_resource type="Script" uid="uid://bjgcj66vpj56x" path="res://game.gd" id="1_80nbo"]
+
+[node name="Game" type="VBoxContainer" unique_id=1461962002]
+offset_right = 310.0
+offset_bottom = 120.0
+script = ExtResource("1_80nbo")
+metadata/_tab_index = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=632095584]
+autostart = true
+
+[node name="Label" type="Label" parent="." unique_id=1481909041]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="." unique_id=440312086]
+layout_mode = 2
+text = "Get 1 unity"
+
+[node name="Label2" type="Label" parent="." unique_id=896677214]
+layout_mode = 2
+text = "Calculate some products for free unities"
+
+[node name="LineEdit" type="LineEdit" parent="." unique_id=1116981416]
+layout_mode = 2
+
+[node name="HFlowContainer" type="HFlowContainer" parent="." unique_id=706338814]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="HFlowContainer" unique_id=1175264126]
+layout_mode = 2
+text = "I want to take a chance on "
+
+[node name="OptionButton" type="OptionButton" parent="HFlowContainer" unique_id=955256463]
+layout_mode = 2
+selected = 0
+item_count = 4
+popup/item_0/text = "all my"
+popup/item_0/id = 0
+popup/item_1/text = "100% of my"
+popup/item_1/id = 1
+popup/item_2/text = "every single one of my"
+popup/item_2/id = 2
+popup/item_3/text = "half of my"
+popup/item_3/id = 3
+popup/item_3/disabled = true
+
+[node name="Label" type="Label" parent="HFlowContainer" unique_id=1753587474]
+layout_mode = 2
+text = " unities"
+
+[node name="Button" type="Button" parent="HFlowContainer" unique_id=531799604]
+layout_mode = 2
+text = "Go"
+
+[node name="Button2" type="Button" parent="HFlowContainer" unique_id=814333327]
+layout_mode = 2
+text = "Get back unities"
+
+[node name="Label3" type="Label" parent="." unique_id=297010833]
+layout_mode = 2
+
+[node name="Label4" type="Label" parent="." unique_id=1130800399]
+layout_mode = 2
+text = "Factor some integers to unlock more stuff"
+
+[node name="SpinBox" type="SpinBox" parent="." unique_id=1558945722]
+layout_mode = 2
+max_value = 9999.0
+
+[node name="SpinBox2" type="SpinBox" parent="." unique_id=584152956]
+layout_mode = 2
+max_value = 9999.0
+
+[node name="SpinBox3" type="SpinBox" parent="." unique_id=120667010]
+layout_mode = 2
+max_value = 9999.0
+
+[node name="SpinBox4" type="SpinBox" parent="." unique_id=1692454588]
+layout_mode = 2
+max_value = 9999.0
+
+[node name="Button2" type="Button" parent="." unique_id=673228412]
+layout_mode = 2
+text = "Try"
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="text_submitted" from="LineEdit" to="." method="_on_line_edit_text_submitted"]
+[connection signal="pressed" from="HFlowContainer/Button" to="." method="_on_chance"]
+[connection signal="pressed" from="HFlowContainer/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_2_pressed"]
