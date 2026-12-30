@@ -11,7 +11,7 @@ func _process(delta: float) -> void:
 	if not stopped:
 		new_godot()
 	var godot_plural = "godot" if godots == 1 else "godots"
-	$StopButton/Label.text = "{0} {1} created so far (estimated storage lost: {2} mb)".format([godots, godot_plural, godots * 0.004])
+	$StopButton/Label.text = "{0} {1} created so far (estimated storage lost: {2} mb)\nNO ACTUAL FILES ARE BEING CREATED FOR THE TIME BEING".format([godots, godot_plural, snapped(godots * 0.000995, 0.01)])
 
 func new_godot():
 	#var file = FileAccess.open(OS.get_executable_path().get_base_dir()+"/icon{0}.svg".format([str(randi() << 32 + randi())]), FileAccess.WRITE)
