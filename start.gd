@@ -3,7 +3,7 @@ extends Control
 var game = preload("res://node.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$CheckBox.text += " ({0})".format([OS.get_executable_path().get_base_dir()])
+	$CheckBox.text += ": {0}".format([OS.get_executable_path().get_base_dir()])
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -6,10 +6,13 @@ var b
 var answer
 var prize
 var unities_chance = 0.0
+var chance = 0.5
 var primes = preload("res://primes.tres").data
 var factorization = []
 var number: int
 var facs_in_a_row = 0
+
+var new_stuff = preload("res://2.tscn")
 signal button_unlock
 
 # Called when the node enters the scene tree for the first time.
@@ -23,7 +26,8 @@ func _process(delta: float) -> void:
 	$Label.text = "It is required for the player to have greater than or equal to one hundred thousand unities to stop the generation of godots\nThere are {0} unities in the player's possession".format([snapped(unities, 0.01)])
 	$Button.text = "Get {0} unities".format([snapped(unities_per_click, 0.01)])
 	$Label3.text = "There are {0} unities at the mercy of chance".format([snapped(unities_chance, 0.01)])
-	$Label4.text = "Factor some integers for fun because this isn't finished ({0}/5 in a row)\nFind the factors of {1} from least to greatest".format([facs_in_a_row, str(number)])
+	if facs_in_a_row < 5:
+		$Label4.text = "Factor some integers for new stuff ({0}/5 in a row)\nFind the factors of {1} from least to greatest".format([facs_in_a_row, str(number)])
 	if unities >= 100_000:
 		emit_signal("button_unlock")
 
@@ -33,15 +37,19 @@ func _on_button_pressed() -> void:
 
 
 func new_mult():
-	a = randi_range(1, 2**16)
-	b = randi_range(1, 2**16)
+	a = randi_range(1, 2**24)
+	b = randi_range(1, 2**24)
 	answer = a * b
-	prize = snapped(log(answer), 0.01)
+	prize = snapped(log(answer) / log(2.0), 0.01)
 	$Label2.text = "Calculate some products for free unities\nEnter {0} * {1} for {2} unities".format([a, b, prize])
 
 
 func new_facs():
 	factorization.clear()
+	$SpinBox.value = 0
+	$SpinBox2.value = 0
+	$SpinBox3.value = 0
+	$SpinBox4.value = 0
 	for i in range(4):
 		factorization.append(primes.pick_random())
 	factorization.sort()
@@ -66,7 +74,7 @@ func _on_chance() -> void:
 
 
 func _on_timer_timeout() -> void:
-	unities_chance *= sqrt(2.0) if randf() > 0.2 else 0.1
+	unities_chance *= sqrt(2.0) if randf() > chance else 0.1
 
 
 func _on_button_2_pressed() -> void:
@@ -81,4 +89,12 @@ func _on_button_2_2_pressed() -> void:
 	else:
 		print("no")
 		facs_in_a_row = 0
+	if facs_in_a_row >= 5:
+		$Label4.queue_free()
+		$SpinBox.queue_free()
+		$SpinBox2.queue_free()
+		$SpinBox3.queue_free()
+		$SpinBox4.queue_free()
+		$Button2.queue_free()
+		add_child(new_stuff.instantiate())
 	new_facs()
