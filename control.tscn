@@ -15,7 +15,7 @@ script = ExtResource("1_0fbet")
 layout_mode = 0
 offset_right = 1152.0
 offset_bottom = 31.0
-text = "I agree to let this program put godots in this folder"
+text = "I agree to let this program put \"godots\" (small svg files) in this folder"
 
 [node name="Button" type="Button" parent="." unique_id=586806749]
 layout_mode = 0

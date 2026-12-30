@@ -61,7 +61,7 @@ text = "Get back unities"
 [node name="Label3" type="Label" parent="." unique_id=297010833]
 layout_mode = 2
 
-[node name="Label4" type="Label" parent="." unique_id=1130800399]
+[node name="Label4" type="Label" parent="." unique_id=1133002320]
 layout_mode = 2
 text = "Factor some integers to unlock more stuff"
 
