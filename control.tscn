@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://di5ulvsc1hruw"]
+
+[ext_resource type="Script" uid="uid://btltet0h7rtiw" path="res://start.gd" id="1_0fbet"]
+
+[node name="Control" type="Control" unique_id=1560401536]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0fbet")
+
+[node name="CheckBox" type="CheckBox" parent="." unique_id=515004818]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 31.0
+text = "I agree to let this program put godots in this folder"
+
+[node name="Button" type="Button" parent="." unique_id=586806749]
+layout_mode = 0
+offset_top = 35.0
+offset_right = 1152.0
+offset_bottom = 66.0
+disabled = true
+text = "Start"
+
+[connection signal="toggled" from="CheckBox" to="." method="_on_check_box_toggled"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

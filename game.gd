@@ -6,7 +6,6 @@ var b
 var answer
 var prize
 var unities_chance = 0.0
-var json = JSON.new()
 var primes = preload("res://primes.tres").data
 var factorization = []
 var number: int
