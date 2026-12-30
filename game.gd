@@ -15,8 +15,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	$Label.text = "It is required for the player to have greater than or equal to one hundred thousand unities to stop the generation of godots\nThere are {0} unities in the player's possession".format([unities])
-	$Button.text = "Get {0} unities".format([unities_per_click])
+	$Label.text = "It is required for the player to have greater than or equal to one hundred thousand unities to stop the generation of godots\nThere are {0} unities in the player's possession".format([snapped(unities, 0.01)])
+	$Button.text = "Get {0} unities".format([snapped(unities_per_click, 0.01)])
 	$Label3.text = "There are {0} unities at the mercy of chance".format([snapped(unities_chance, 0.01)])
 	if unities >= 100_000:
 		emit_signal("button_unlock")
