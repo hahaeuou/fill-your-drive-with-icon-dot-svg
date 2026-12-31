@@ -85,9 +85,13 @@ max_value = 9999.0
 layout_mode = 2
 text = "Try"
 
+[node name="ConvenientButton" type="Button" parent="." unique_id=180709034]
+layout_mode = 2
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="text_submitted" from="LineEdit" to="." method="_on_line_edit_text_submitted"]
 [connection signal="pressed" from="HFlowContainer/Button" to="." method="_on_chance"]
 [connection signal="pressed" from="HFlowContainer/Button2" to="." method="_on_button_2_pressed"]
 [connection signal="pressed" from="Button2" to="." method="_on_button_2_2_pressed"]
+[connection signal="pressed" from="ConvenientButton" to="." method="_on_convenient_button_pressed"]

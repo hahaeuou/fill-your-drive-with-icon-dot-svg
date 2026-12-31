@@ -74,7 +74,7 @@ func _on_chance() -> void:
 
 
 func _on_timer_timeout() -> void:
-	unities_chance *= sqrt(2.0) if randf() > chance else 0.1
+	unities_chance *= sqrt(2.0) if randf() < chance else 0.1
 
 
 func _on_button_2_pressed() -> void:
@@ -98,3 +98,14 @@ func _on_button_2_2_pressed() -> void:
 		$Button2.queue_free()
 		add_child(new_stuff.instantiate())
 	new_facs()
+
+
+func _on_convenient_button_pressed() -> void:
+	facs_in_a_row = 5
+	$Label4.queue_free()
+	$SpinBox.queue_free()
+	$SpinBox2.queue_free()
+	$SpinBox3.queue_free()
+	$SpinBox4.queue_free()
+	$Button2.queue_free()
+	add_child(new_stuff.instantiate())
